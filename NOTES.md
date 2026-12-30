@@ -9,8 +9,15 @@ docker build -t lab2-node .
 IMAGE=lab2-node ./test.sh          # all parts, or: ./test.sh -k part1
 ```
 
+Public fork: https://github.com/Ulyqq/cdc-lab2
+
 On GitHub, the `publish` job pushes the image to
-`ghcr.io/<github-username>/cdc-lab2:<full-commit-sha>` after the tests pass on `main`.
+`ghcr.io/ulyqq/cdc-lab2:<full-commit-sha>` after the tests pass on `main`. The package is public;
+it can be pulled without logging in to `ghcr.io`:
+
+```bash
+docker pull ghcr.io/ulyqq/cdc-lab2:<full-commit-sha>
+```
 
 **One design decision and why:**
 

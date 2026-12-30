@@ -186,15 +186,16 @@ Because markers travel on FIFO channels after the local state is recorded, the r
 the recorded in-flight transfers always equal 3000, including under continuous transfers and during a
 partition with 100 units in flight.
 
-### Part 7 — Packaging and CI
+### Part 7 — Packaging, CI and publication
 
 - `Dockerfile` builds the node image; `compose.yml` was not modified.
-- The provided GitHub Actions workflow builds, runs all tests and publishes the image on `main`.
+- The work is published in the student's fork: <https://github.com/Ulyqq/cdc-lab2>.
+- GitHub Actions was enabled on the fork. The `test` job ran the full test suite successfully,
+  and the `publish` job pushed the image to
+  `ghcr.io/ulyqq/cdc-lab2:<full-commit-sha>` on `main`.
+- The package was verified to be public by logging out of `ghcr.io` and pulling the image
+  anonymously with `docker pull`.
 - `NOTES.md` contains the required run instructions, design decision and bug-fix note.
-- The repository was implemented and verified locally. To finish publication, the work must be pushed
-  to the student's own GitHub fork on `main` with Actions enabled, and the resulting package made
-  public as described in the README. (The local clone's `origin` still points to the original
-  upstream repository, so no external push was made.)
 
 ---
 
